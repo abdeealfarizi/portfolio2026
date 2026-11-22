@@ -5,6 +5,7 @@ import type { Post } from "@/lib/types";
 import { Play } from "@phosphor-icons/react";
 import { accentBg, accentText, ratioParts } from "@/lib/theme";
 import { useI18n } from "@/i18n/provider";
+import { RepoStatsBadges } from "@/components/ui/RepoStatsBadges";
 import { Sticker } from "@/components/ui/Sticker";
 import { SlideCarousel } from "./SlideCarousel";
 import { ActionRail } from "./ActionRail";
@@ -41,6 +42,7 @@ export const FeedPost = memo(function FeedPost({ post, index, near, liked, onLik
             title={post.title}
             near={near}
             eager={index === 0}
+            fit={post.fit}
             sizes={`(min-width: 1024px) ${Math.round(720 * (w / h))}px, 100vw`}
             onDoubleTap={() => onLike(post.slug, true)}
           />
@@ -65,6 +67,7 @@ export const FeedPost = memo(function FeedPost({ post, index, near, liked, onLik
                     {views(post.views)} {t.common.views}
                   </span>
                 )}
+                <RepoStatsBadges stats={post.stats} size="sm" />
               </div>
               <h2 className="truncate font-display text-lg font-black uppercase">{post.title}</h2>
             </div>

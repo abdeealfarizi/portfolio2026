@@ -72,6 +72,10 @@ Folder `bahan/` tidak ikut di-commit (ada di `.gitignore`). Yang masuk repo hany
    - `public/posts/<slug>/...`: gambar
 4. Commit dan push. Vercel akan otomatis build ulang
 
+Untuk screenshot aplikasi atau website, pilih **Tampilan slide → Utuh** supaya gambar tidak terpotong (sisa ruang diisi latar hitam).
+
+**Statistik GitHub live (post Code):** isi kolom *Statistik GitHub* dengan `owner/repo` (contoh `abdeealfarizi/abra`). Jumlah star dan total unduhan dari semua rilis diambil dari GitHub API dan diperbarui sekitar sekali per jam, tanpa perlu deploy ulang. Tanpa token, GitHub membatasi 60 request per jam per IP. Kalau badge-nya tidak muncul di Vercel, tambahkan env `GITHUB_TOKEN` (personal access token tanpa scope apa pun sudah cukup untuk repo publik).
+
 Tips gambar: export JPG/PNG sekitar 1080px lebar (4:5 = 1080×1350). `next/image` akan mengubahnya ke AVIF/WebP dengan ukuran yang pas untuk tiap layar.
 
 ## Panel admin di production (opsional)

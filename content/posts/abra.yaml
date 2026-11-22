@@ -1,0 +1,51 @@
+title: "ABRA"
+titleEn: "ABRA"
+category: code
+date: 2026-11-22
+featured: false
+accent: blue
+ratio: "16/9"
+fit: contain
+cover: /posts/abra/cover.jpg
+slides:
+  - image: /posts/abra/slide-1.jpg
+    alt: "Desktop ABRA lengkap: Deck, Rail, Visor, dan widget"
+    altEn: "The full ABRA desktop: Deck, Rail, Visor and widgets"
+  - image: /posts/abra/slide-2.jpg
+    alt: "Tab Play di Visor: kartu lagu dan lirik yang berjalan mengikuti lagu"
+    altEn: "The Visor Play tab: song card and lyrics synced to the song"
+  - image: /posts/abra/slide-3.jpg
+    alt: "Quick Panel berisi Wi-Fi, Bluetooth, dan slider"
+    altEn: "Quick Panel with Wi-Fi, Bluetooth and sliders"
+  - image: /posts/abra/slide-4.jpg
+    alt: "Quick Search untuk mencari aplikasi, file, dan aksi"
+    altEn: "Quick Search for apps, files and actions"
+  - image: /posts/abra/slide-5.jpg
+    alt: "Widget desktop dengan material Crystal"
+    altEn: "Desktop widgets in the Crystal material"
+  - image: /posts/abra/slide-6.jpg
+    alt: "App Grid berisi semua aplikasi yang terpasang"
+    altEn: "App Grid with every installed app"
+  - image: /posts/abra/slide-7.jpg
+    alt: "Pengaturan tampilan dengan pilihan preset"
+    altEn: "Appearance settings with presets"
+  - image: /posts/abra/slide-8.jpg
+    alt: "Visor dalam bentuk Capsule yang melayang"
+    altEn: "The Visor as a floating Capsule"
+caption: "ABRA mengubah Windows 11 jadi desktop yang bersih dan modern: Deck untuk aplikasi, Visor di atas layar untuk musik dengan lirik, unduhan, timer, dan tugas, Rail dengan menu aplikasi asli, plus Quick Panel, Quick Search, Scene, dan widget desktop. Semuanya memakai material kaca dan animasi pegas.\nSatu program native yang ditulis dengan Rust: tanpa Electron, tanpa web view, tanpa akun, dan sekitar 15 MB RAM saat idle. Tidak ada telemetri, semua data tetap di PC.\nProyek pribadi saya, dari desain antarmuka sampai kode. Masih Early Access dan rutin di-update lewat GitHub Releases."
+captionEn: "ABRA turns Windows 11 into a clean, modern desktop: a Deck for your apps, a Visor at the top of the screen for music with lyrics, downloads, timers and tasks, a Rail with real app menus, plus a Quick Panel, Quick Search, Scene and desktop widgets. All of it uses a glass material and springy animations.\nOne native program written in Rust: no Electron, no web view, no account, and about 15 MB of RAM at idle. No telemetry; everything stays on your PC.\nMy personal project, from the interface design to the code. Still in Early Access and updated regularly through GitHub Releases."
+tags:
+  - "rust"
+  - "windows11"
+  - "desktop"
+  - "uidesign"
+stack:
+  - "Rust"
+  - "windows-rs"
+  - "Windows.UI.Composition"
+  - "Win32 / WinRT"
+  - "Inno Setup"
+links:
+  live: https://abdeealfarizi.github.io/abra-site/
+  repo: https://github.com/abdeealfarizi/abra
+github: abdeealfarizi/abra

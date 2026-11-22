@@ -35,6 +35,8 @@ export const id = {
     original: "Asli",
     pinned: "Disematkan",
     slides: { one: "{n} slide", other: "{n} slide" },
+    stars: "{n} bintang di GitHub",
+    downloads: "{n} unduhan",
   },
   home: {
     badge: "GRAPHIC DESIGN • PART-TIME CODER •",
@@ -72,7 +74,8 @@ export const id = {
       "Brand identity, logo, carousel, dan materi sosial media. Suka tipografi besar, warna berani, dan layout yang tetap gampang dibaca dalam sekali lihat.",
     partTime: "Part-time",
     coderTitle: "Coder",
-    coderText: "Ngoding buat ngewujudin desain jadi web yang ringan, contohnya portfolio ini: Next.js, Tailwind, dan Motion.",
+    coderText:
+      "Ngoding buat ngewujudin desain jadi produk nyata. Contohnya ABRA, desktop glass untuk Windows 11 yang ditulis dengan Rust, beserta website-nya, dan portfolio ini.",
     skillsTitle: "Skill",
     contactTitle: "Butuh desain yang berani?",
     contactText: "Brand identity, logo, atau carousel sosial media: kirim email atau DM aja, ngobrol dulu juga boleh.",

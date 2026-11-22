@@ -5,6 +5,7 @@ import { ArrowRight, Play } from "@phosphor-icons/react/ssr";
 import type { Post } from "@/lib/types";
 import { categoryMeta } from "@/lib/theme";
 import { useI18n } from "@/i18n/provider";
+import { RepoStatsBadges } from "@/components/ui/RepoStatsBadges";
 import { Sticker } from "@/components/ui/Sticker";
 
 /** Caption, tags and tools. Shared by the desktop side panel, the mobile sheet and the post page. */
@@ -25,6 +26,7 @@ export function PostDetails({ post, headingId }: { post: Post; headingId?: strin
             {views(post.views)} {t.common.views}
           </span>
         )}
+        <RepoStatsBadges stats={post.stats} />
       </div>
       <h2 id={headingId} className="font-display text-2xl font-black uppercase leading-tight">
         {post.title}

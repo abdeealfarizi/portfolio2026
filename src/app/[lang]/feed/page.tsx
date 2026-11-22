@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getPosts } from "@/lib/content";
+import { attachRepoStats } from "@/lib/github";
 import { alternatesFor } from "@/i18n/seo";
 import { getI18n } from "@/i18n/server";
 import { Feed } from "@/components/feed/Feed";
@@ -11,6 +12,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function FeedPage() {
   const { lang } = await getI18n();
-  const posts = await getPosts(lang);
+  const posts = await attachRepoStats(await getPosts(lang));
   return <Feed posts={posts} />;
 }

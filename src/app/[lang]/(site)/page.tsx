@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getPosts, getProfile } from "@/lib/content";
+import { attachRepoStats } from "@/lib/github";
 import { alternatesFor } from "@/i18n/seo";
 import { getI18n } from "@/i18n/server";
 import { ProfileHeader } from "@/components/home/ProfileHeader";
@@ -13,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function HomePage() {
   const { lang, t } = await getI18n();
-  const [profile, posts] = await Promise.all([getProfile(lang), getPosts(lang)]);
+  const [profile, posts] = await Promise.all([getProfile(lang), getPosts(lang).then(attachRepoStats)]);
 
   return (
     <>

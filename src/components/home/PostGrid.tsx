@@ -10,6 +10,7 @@ import type { Post } from "@/lib/types";
 import { accentBg, categoryMeta } from "@/lib/theme";
 import { useI18n } from "@/i18n/provider";
 import { CategoryTabs, type Filter } from "@/components/ui/CategoryTabs";
+import { RepoStatsBadges } from "@/components/ui/RepoStatsBadges";
 import { Sticker } from "@/components/ui/Sticker";
 
 const tilts = [-1.5, 1, -0.5, 1.5, -1];
@@ -96,6 +97,11 @@ function Tile({ post, index }: { post: Post; index: number }) {
           <span className="absolute bottom-2 left-2 hidden h-8 items-center gap-1 rounded-full border-2 border-ink bg-ink px-2.5 text-sm font-bold text-paper sm:flex">
             <Play weight="fill" className="size-3.5" aria-hidden />
             {views(post.views)}
+          </span>
+        )}
+        {post.stats && (
+          <span className="absolute bottom-2 left-2 hidden gap-1 sm:flex">
+            <RepoStatsBadges stats={post.stats} size="sm" />
           </span>
         )}
         <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 border-t-[3px] border-ink bg-paper px-3 py-2 transition-transform duration-200 sm:translate-y-full sm:group-hover:translate-y-0 sm:group-focus-visible:translate-y-0">

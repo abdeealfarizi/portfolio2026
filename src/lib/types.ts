@@ -20,13 +20,21 @@ export type Post = {
   accent: Accent;
   /** "4/5", "1/1", "9/16", "16/9", "2/3" or "3/2" */
   ratio: string;
+  /** "cover" fills the frame (may crop); "contain" shows the whole image, e.g. UI screenshots. */
+  fit: "cover" | "contain";
   cover: string;
   slides: Slide[];
   caption: string;
   tags: string[];
   stack: string[];
   links: { live: string | null; repo: string | null };
+  /** "owner/repo" whose live GitHub stars and downloads are shown, or null. */
+  github: string | null;
+  /** Filled in by attachRepoStats(); null when GitHub could not be reached. */
+  stats?: RepoStats | null;
 };
+
+export type RepoStats = { stars: number; downloads: number };
 
 export type Social = { platform: string; url: string };
 

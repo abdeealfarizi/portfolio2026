@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowSquareOut, GithubLogo, Play } from "@phosphor-icons/react/ssr";
 import { getPost, getPosts } from "@/lib/content";
+import { attachRepoStats } from "@/lib/github";
 import { accentBg, ratioParts } from "@/lib/theme";
 import { localeHref, ogLocale } from "@/i18n/config";
 import { alternatesFor } from "@/i18n/seo";
@@ -41,7 +42,7 @@ export const instant = false;
 export default async function PostPage({ params }: PageProps<"/[lang]/p/[slug]">) {
   const { slug } = await params;
   const { lang, t } = await getI18n();
-  const posts = await getPosts(lang);
+  const posts = await attachRepoStats(await getPosts(lang));
   const index = posts.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
 
@@ -54,7 +55,7 @@ export default async function PostPage({ params }: PageProps<"/[lang]/p/[slug]">
     <div className={`bg-dots border-b-[3px] border-ink ${accentBg[post.accent]}`}>
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:py-14">
         <div className="brutal mx-auto w-full overflow-hidden bg-paper shadow-brutal-lg" style={{ aspectRatio: `${w} / ${h}`, maxWidth: `calc(80dvh * ${w / h})` }}>
-          <SlideCarousel slides={post.slides} title={post.title} near eager sizes="(min-width: 1024px) 720px, 100vw" />
+          <SlideCarousel slides={post.slides} title={post.title} near eager fit={post.fit} sizes="(min-width: 1024px) 720px, 100vw" />
         </div>
 
         <div className="flex flex-col gap-5">

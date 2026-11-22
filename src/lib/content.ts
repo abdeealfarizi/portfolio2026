@@ -32,18 +32,23 @@ export async function getPosts(lang: Locale): Promise<Post[]> {
     source: entry.source,
     accent: entry.accent,
     ratio: entry.ratio,
+    fit: entry.fit,
     cover: entry.cover,
     slides: entry.slides.map((s) => ({ image: s.image, alt: pick(lang, s.alt, s.altEn), caption: s.caption })),
     caption: pick(lang, entry.caption, entry.captionEn),
     tags: [...entry.tags],
     stack: [...entry.stack],
     links: { live: entry.links.live, repo: entry.links.repo },
+    github: entry.github.trim() || null,
   }));
 
-  // Pinned first, then top-viewed, then newest.
+  // Pinned first, then top-viewed, then newest; the slug keeps same-day posts in a stable order.
   return posts.sort(
     (a, b) =>
-      Number(b.featured) - Number(a.featured) || (b.views ?? -1) - (a.views ?? -1) || b.date.localeCompare(a.date),
+      Number(b.featured) - Number(a.featured) ||
+      (b.views ?? -1) - (a.views ?? -1) ||
+      b.date.localeCompare(a.date) ||
+      a.slug.localeCompare(b.slug),
   );
 }
 

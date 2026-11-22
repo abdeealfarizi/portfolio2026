@@ -16,6 +16,8 @@ type Props = {
   /** First post on the page: load its first slide eagerly with high priority. */
   eager?: boolean;
   sizes: string;
+  /** "contain" keeps the whole image visible on an ink backdrop, for app and website screenshots. */
+  fit?: "cover" | "contain";
   onDoubleTap?: () => void;
 };
 
@@ -23,7 +25,7 @@ type Props = {
  * Native CSS scroll-snap carousel. The browser handles swipe physics; Motion only
  * animates the progress bar and the double-tap heart.
  */
-export function SlideCarousel({ slides, title, near, eager = false, sizes, onDoubleTap }: Props) {
+export function SlideCarousel({ slides, title, near, eager = false, sizes, fit = "cover", onDoubleTap }: Props) {
   const { t, fmt } = useI18n();
   const scroller = useRef<HTMLDivElement>(null);
   const frame = useRef(0);
@@ -79,7 +81,7 @@ export function SlideCarousel({ slides, title, near, eager = false, sizes, onDou
             role="group"
             aria-roledescription={t.a11y.slide}
             aria-label={fmt(t.a11y.slideOf, { n: i + 1, total: slides.length })}
-            className="relative h-full w-full shrink-0 snap-center snap-always"
+            className={`relative h-full w-full shrink-0 snap-center snap-always ${fit === "contain" ? "bg-ink" : ""}`}
           >
             {near && (
               <Image
@@ -89,7 +91,7 @@ export function SlideCarousel({ slides, title, near, eager = false, sizes, onDou
                 sizes={sizes}
                 quality={85}
                 draggable={false}
-                className="select-none object-cover"
+                className={`select-none ${fit === "contain" ? "object-contain" : "object-cover"}`}
                 loading={eager && i === 0 ? "eager" : "lazy"}
                 fetchPriority={eager && i === 0 ? "high" : "auto"}
               />

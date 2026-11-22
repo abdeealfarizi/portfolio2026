@@ -1,0 +1,49 @@
+title: "Website ABRA"
+titleEn: "ABRA Website"
+category: code
+date: 2026-11-22
+featured: false
+accent: lime
+ratio: "16/9"
+fit: cover
+cover: /posts/abra-website/cover.jpg
+slides:
+  - image: /posts/abra-website/slide-1.jpg
+    alt: "Hero website ABRA dengan mock-up desktop yang bisa dicoba"
+    altEn: "ABRA website hero with an interactive desktop mock-up"
+  - image: /posts/abra-website/slide-2.jpg
+    alt: "Bagian Deck: app bar dengan pratinjau jendela"
+    altEn: "Deck section: an app bar with window previews"
+  - image: /posts/abra-website/slide-3.jpg
+    alt: "Bagian Visor dengan pil musik di mock-up"
+    altEn: "Visor section with a music pill in the mock-up"
+  - image: /posts/abra-website/slide-4.jpg
+    alt: "Bagian Quick Panel dengan panel kontrol di mock-up"
+    altEn: "Quick Panel section with the control panel in the mock-up"
+  - image: /posts/abra-website/slide-5.jpg
+    alt: "Bagian Appearance: pilihan tema dan warna aksen"
+    altEn: "Appearance section: theme and accent colour picker"
+  - image: /posts/abra-website/slide-6.jpg
+    alt: "Galeri screenshot asli ABRA"
+    altEn: "Gallery of real ABRA screenshots"
+  - image: /posts/abra-website/slide-7.jpg
+    alt: "Bagian privasi: sekitar 15 MB RAM dan tanpa telemetri"
+    altEn: "Privacy section: about 15 MB of RAM and no telemetry"
+  - image: /posts/abra-website/slide-8.jpg
+    alt: "Tampilan website di dua layar HP"
+    altEn: "The website on two phone screens"
+caption: "Landing page resmi ABRA. Hero-nya berisi mock-up desktop yang bisa langsung dicoba: hover Deck, klik Visor, dan nyalakan tombol di Quick Panel. Di bagian Appearance, pengunjung bisa mencoba warna aksen dan tema terang atau gelap, dan seluruh halaman ikut berubah.\nTersedia dalam Bahasa Inggris dan Indonesia, responsif sampai layar HP, dan tombol unduhnya selalu menautkan ke rilis terbaru."
+captionEn: "The official ABRA landing page. Its hero is a desktop mock-up you can actually try: hover the Deck, tap the Visor and flip the Quick Panel switches. In the Appearance section visitors can try accent colours and light or dark themes, and the whole page follows along.\nAvailable in English and Indonesian, responsive down to phone screens, and its download button always points to the latest release."
+tags:
+  - "webdesign"
+  - "landingpage"
+  - "responsive"
+stack:
+  - "HTML"
+  - "CSS"
+  - "JavaScript"
+  - "GitHub Pages"
+links:
+  live: https://abdeealfarizi.github.io/abra-site/
+  repo: https://github.com/abdeealfarizi/abra-site
+github: ""

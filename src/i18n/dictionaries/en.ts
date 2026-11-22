@@ -36,6 +36,8 @@ export const en: Dictionary = {
     original: "Original",
     pinned: "Pinned",
     slides: { one: "{n} slide", other: "{n} slides" },
+    stars: "{n} GitHub stars",
+    downloads: "{n} downloads",
   },
   home: {
     badge: "GRAPHIC DESIGN • PART-TIME CODER •",
@@ -73,7 +75,8 @@ export const en: Dictionary = {
       "Brand identity, logos, carousels, and social media assets. I like big type, bold color, and layouts that read at a glance.",
     partTime: "Part-time",
     coderTitle: "Coder",
-    coderText: "I code to turn designs into fast websites, like this portfolio: Next.js, Tailwind, and Motion.",
+    coderText:
+      "I code to turn designs into real products, like ABRA, a glass desktop for Windows 11 written in Rust, its website, and this portfolio.",
     skillsTitle: "Skills",
     contactTitle: "Need bold design?",
     contactText: "Brand identity, logos, or social carousels: send an email or a DM, a quick chat is always welcome.",

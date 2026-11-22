@@ -52,6 +52,15 @@ export default config({
           ],
           defaultValue: "4/5",
         }),
+        fit: fields.select({
+          label: "Tampilan slide",
+          description: "Pilih 'Utuh' untuk screenshot aplikasi/website supaya tidak terpotong.",
+          options: [
+            { label: "Isi frame (boleh terpotong)", value: "cover" },
+            { label: "Utuh (latar hitam di sisa ruang)", value: "contain" },
+          ],
+          defaultValue: "cover",
+        }),
         cover: fields.image({
           label: "Cover (thumbnail grid)",
           directory: "public/posts",
@@ -97,6 +106,10 @@ export default config({
           },
           { label: "Link (untuk post code)" },
         ),
+        github: fields.text({
+          label: "Statistik GitHub (owner/repo)",
+          description: "Contoh: abdeealfarizi/abra. Star dan jumlah unduhan diambil live dari GitHub. Kosongkan kalau tidak perlu.",
+        }),
       },
     }),
   },
