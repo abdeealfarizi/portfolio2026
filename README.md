@@ -72,6 +72,10 @@ Folder `bahan/` tidak ikut di-commit (ada di `.gitignore`). Yang masuk repo hany
    - `public/posts/<slug>/...`: gambar
 4. Commit dan push. Vercel akan otomatis build ulang
 
+**Studi kasus:** setiap post punya kolom *Studi kasus* (peran, waktu, tujuan, proses, hasil; Indonesia dan English). Kalau diisi, kartunya muncul di bawah halaman post.
+
+**Pengalaman, pendidikan, dan layanan:** diedit di `/keystatic` → **Pengalaman & Layanan** (file `content/resume.yaml`). Poin per baris jadi bullet di halaman About.
+
 Untuk screenshot aplikasi atau website, pilih **Tampilan slide → Utuh** supaya gambar tidak terpotong (sisa ruang diisi latar hitam).
 
 **Statistik GitHub live (post Code):** isi kolom *Statistik GitHub* dengan `owner/repo` (contoh `abdeealfarizi/abra`). Jumlah star dan total unduhan dari semua rilis diambil dari GitHub API dan diperbarui sekitar sekali per jam, tanpa perlu deploy ulang. Tanpa token, GitHub membatasi 60 request per jam per IP. Kalau badge-nya tidak muncul di Vercel, tambahkan env `GITHUB_TOKEN` (personal access token tanpa scope apa pun sudah cukup untuk repo publik).
@@ -86,7 +90,9 @@ Secara default Keystatic memakai mode `local`, yang hanya berfungsi saat `npm ru
 2. Buka `/keystatic` di production dan ikuti wizard pembuatan GitHub App. Wizard akan memberi `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, dan `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`. Masukkan semuanya ke env Vercel
 3. Setiap kali kamu menyimpan di admin, perubahan menjadi commit dan Vercel akan redeploy
 
-Set juga `NEXT_PUBLIC_SITE_URL=https://domain-kamu.com` supaya link OG/share benar.
+Domain utama ada di [src/lib/site.ts](src/lib/site.ts) (`https://www.abdee-alfarizi.my.id`). Canonical, preview link, sitemap, dan JSON-LD memakai domain ini di production. Kalau domain berganti, ubah di sana atau set env `NEXT_PUBLIC_SITE_URL`.
+
+**Analytics:** `@vercel/analytics` sudah terpasang. Aktifkan di Vercel → project → **Analytics → Enable**; datanya tidak memakai cookie.
 
 ## Struktur
 

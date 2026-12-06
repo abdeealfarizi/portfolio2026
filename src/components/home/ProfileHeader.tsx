@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { DownloadSimple, MapPin, PaperPlaneTilt, Play, TiktokLogo } from "@phosphor-icons/react/ssr";
 import type { Post, Profile } from "@/lib/types";
 import { accentBg, categories, categoryMeta } from "@/lib/theme";
@@ -42,10 +43,12 @@ export async function ProfileHeader({ profile, posts }: { profile: Profile; post
             )}
           </div>
           {profile.available && (
-            <Sticker color="lime" tilt={-8} className="absolute -bottom-2 -left-4 text-base">
-              <span className="size-2.5 animate-pulse rounded-full bg-ink" aria-hidden />
-              {t.home.openForWork}
-            </Sticker>
+            <Link href={localeHref(lang, "/about#contact")} className="brutal-press absolute -bottom-2 -left-4 rounded-full">
+              <Sticker color="lime" tilt={-8} className="text-base">
+                <span className="size-2.5 animate-pulse rounded-full bg-ink" aria-hidden />
+                {t.home.openForWork}
+              </Sticker>
+            </Link>
           )}
           {tiktok && (
             <Sticker color="pink" tilt={10} className="absolute -right-6 top-2">
@@ -71,7 +74,9 @@ export async function ProfileHeader({ profile, posts }: { profile: Profile; post
             )}
           </div>
 
-          <dl className="flex flex-wrap justify-center gap-2 sm:gap-3 md:justify-start [&>div]:min-w-20 [&>div]:flex-1 md:[&>div]:flex-none">
+          {/* 2×2 on phones (a lone last box spans both columns); one row from sm up. */}
+          <dl className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-3 md:justify-start [&>div:last-child:nth-child(odd)]:col-span-2 sm:[&>div]:min-w-20">
+
             {stats.map((s) => (
               <div key={s.label} className={`flex flex-col-reverse items-center rounded-xl border-[2.5px] border-ink px-3 py-2 shadow-brutal-sm ${s.bg}`}>
                 <dt className="text-xs font-bold uppercase sm:text-sm">{s.label}</dt>
@@ -90,7 +95,7 @@ export async function ProfileHeader({ profile, posts }: { profile: Profile; post
               <DownloadSimple weight="bold" className="size-5" aria-hidden />
               {t.home.downloadCv}
             </BrutalButton>
-            <BrutalButton href={localeHref(lang, "/about")} color="paper" size="lg">
+            <BrutalButton href={localeHref(lang, "/about#contact")} color="paper" size="lg">
               <PaperPlaneTilt weight="bold" className="size-5" aria-hidden />
               {t.home.contact}
             </BrutalButton>

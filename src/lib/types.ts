@@ -32,7 +32,16 @@ export type Post = {
   github: string | null;
   /** Filled in by attachRepoStats(); null when GitHub could not be reached. */
   stats?: RepoStats | null;
+  /** Role, timeline and goal → process → outcome, or null when not written. */
+  caseStudy: CaseStudy | null;
 };
+
+export type CaseStudy = { role: string; period: string; goal: string; process: string; outcome: string };
+
+export type ResumeKind = "experience" | "education" | "project" | "certification";
+export type ResumeEntry = { kind: ResumeKind; title: string; org: string; period: string; points: string[] };
+export type Service = { title: string; text: string };
+export type Resume = { entries: ResumeEntry[]; services: Service[] };
 
 export type RepoStats = { stars: number; downloads: number };
 

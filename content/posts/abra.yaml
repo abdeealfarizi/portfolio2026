@@ -49,3 +49,14 @@ links:
   live: https://abdeealfarizi.github.io/abra-site/
   repo: https://github.com/abdeealfarizi/abra
 github: abdeealfarizi/abra
+caseStudy:
+  role: "Desain UI dan pengembangan, dikerjakan sendiri"
+  roleEn: "UI design and development, solo"
+  period: "Nov 2026 – sekarang"
+  periodEn: "Nov 2026 – present"
+  goal: "Membuat Windows 11 terasa bersih dan modern lewat satu program kecil: tanpa Electron, tanpa web view, tanpa layanan latar belakang, dan tanpa akun."
+  goalEn: "Make Windows 11 feel clean and modern through one small program: no Electron, no web view, no background services and no account."
+  process: "Ditulis dengan Rust dalam 5 crate: logika inti yang diuji terpisah, pembungkus API Win32/WinRT, material kaca di Windows.UI.Composition, aplikasi utama, dan watchdog yang memulihkan taskbar kalau ABRA berhenti. Fitur dirilis bertahap dan banyak perbaikan datang dari laporan pengguna."
+  processEn: "Written in Rust across 5 crates: unit-tested core logic, Win32/WinRT wrappers, the glass material on Windows.UI.Composition, the app itself, and a watchdog that restores the taskbar if ABRA stops. Features shipped in steps, and many fixes came from user reports."
+  outcome: "6 rilis dalam sebulan, sekitar 15 MB RAM saat idle, dan ribuan unduhan (angka live di atas)."
+  outcomeEn: "6 releases in a month, about 15 MB of RAM at idle, and thousands of downloads (live numbers above)."

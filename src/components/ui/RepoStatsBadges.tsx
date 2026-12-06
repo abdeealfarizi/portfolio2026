@@ -11,10 +11,12 @@ export function RepoStatsBadges({ stats, size = "md" }: { stats?: RepoStats | nu
 
   const pill = `flex items-center gap-1 rounded-full bg-ink font-bold text-paper ${size === "sm" ? "px-2 py-0.5 text-xs" : "px-2.5 py-1 text-sm"}`;
   const icon = size === "sm" ? "size-3" : "size-3.5";
+  // A brand-new repo shows nothing rather than "0": each number appears once it is above zero.
   const items = [
     { Icon: Star, value: stats.stars, label: t.common.stars },
-    ...(stats.downloads > 0 ? [{ Icon: DownloadSimple, value: stats.downloads, label: t.common.downloads }] : []),
-  ];
+    { Icon: DownloadSimple, value: stats.downloads, label: t.common.downloads },
+  ].filter((item) => item.value > 0);
+  if (!items.length) return null;
 
   return (
     <>

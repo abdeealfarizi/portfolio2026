@@ -47,3 +47,14 @@ links:
   live: https://abdeealfarizi.github.io/abra-site/
   repo: https://github.com/abdeealfarizi/abra-site
 github: ""
+caseStudy:
+  role: "Desain dan pengembangan web, dikerjakan sendiri"
+  roleEn: "Web design and development, solo"
+  period: "Nov 2026"
+  periodEn: "Nov 2026"
+  goal: "Mengenalkan ABRA dalam sekali lihat dan membawa pengunjung ke unduhan versi terbaru."
+  goalEn: "Introduce ABRA at a glance and take visitors straight to the latest download."
+  process: "Dibangun dengan HTML, CSS, dan JavaScript lalu di-hosting di GitHub Pages. Hero-nya mock-up desktop yang bisa dicoba, dan pilihan tema serta warna aksen di bagian Appearance mengubah seluruh halaman, sama seperti pengaturan di aplikasinya."
+  processEn: "Built with HTML, CSS and JavaScript and hosted on GitHub Pages. The hero is a desktop mock-up you can try, and the theme and accent pickers in the Appearance section restyle the whole page, just like the app's own settings."
+  outcome: "Landing page dua bahasa yang responsif sampai layar HP dan selalu menautkan ke rilis terbaru."
+  outcomeEn: "A bilingual landing page that stays responsive down to phone screens and always links to the latest release."

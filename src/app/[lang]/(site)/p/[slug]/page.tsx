@@ -102,6 +102,51 @@ export default async function PostPage({ params }: PageProps<"/[lang]/p/[slug]">
           </nav>
         </div>
       </div>
+
+      {post.caseStudy && (
+        <section aria-labelledby="case-study-title" className="mx-auto max-w-6xl px-4 pb-12 lg:pb-16">
+          <div className="brutal flex flex-col gap-6 bg-paper p-6 sm:p-10">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 id="case-study-title" className="font-display text-2xl font-black uppercase sm:text-3xl">
+                {t.post.caseStudy}
+              </h2>
+              <dl className="flex flex-wrap gap-2 text-sm">
+                {(
+                  [
+                    [t.post.role, post.caseStudy.role],
+                    [t.post.period, post.caseStudy.period],
+                  ] as const
+                )
+                  .filter(([, value]) => value)
+                  .map(([label, value]) => (
+                    <div key={label} className="flex items-center gap-1.5 rounded-full border-2 border-ink px-3 py-1">
+                      <dt className="font-bold uppercase opacity-60">{label}</dt>
+                      <dd className="font-bold">{value}</dd>
+                    </div>
+                  ))}
+              </dl>
+            </div>
+            <div className="grid gap-5 md:grid-cols-3">
+              {(
+                [
+                  [t.post.goal, post.caseStudy.goal, "bg-yellow"],
+                  [t.post.process, post.caseStudy.process, "bg-lime"],
+                  [t.post.outcome, post.caseStudy.outcome, "bg-pink"],
+                ] as const
+              )
+                .filter(([, text]) => text)
+                .map(([label, text, bg], i) => (
+                  <div key={label} className="flex flex-col gap-3">
+                    <span className={`w-fit rounded-full border-2 border-ink px-3 py-1 text-sm font-bold ${bg}`}>
+                      {i + 1}. {label}
+                    </span>
+                    <p className="whitespace-pre-line text-pretty">{text}</p>
+                  </div>
+                ))}
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

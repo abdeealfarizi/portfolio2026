@@ -1,0 +1,61 @@
+title: "Panon"
+titleEn: "Panon"
+category: code
+date: 2026-12-06
+featured: false
+accent: purple
+ratio: "4/5"
+fit: cover
+cover: /posts/panon/cover.jpg
+slides:
+  - image: /posts/panon/slide-1.jpg
+    alt: "Pil ringkas Panon: musik, lirik, panggilan, timer, dan mengisi daya"
+    altEn: "Panon's compact pills: music, lyrics, call, timer and charging"
+  - image: /posts/panon/slide-2.jpg
+    alt: "Panel lirik sinkron yang bergulir mengikuti lagu"
+    altEn: "Synced lyrics panel scrolling with the song"
+  - image: /posts/panon/slide-3.jpg
+    alt: "Panel musik dengan seek bar bergelombang"
+    altEn: "Music panel with a wavy seek bar"
+  - image: /posts/panon/slide-4.jpg
+    alt: "Pesan masuk tampil sebagai pil"
+    altEn: "An incoming message shown as a pill"
+  - image: /posts/panon/slide-5.jpg
+    alt: "Tarik ke bawah untuk langsung membalas pesan"
+    altEn: "Pull down to reply to a message right away"
+  - image: /posts/panon/slide-6.jpg
+    alt: "Panggilan masuk dengan tombol angkat dan tolak"
+    altEn: "Incoming call with answer and decline buttons"
+  - image: /posts/panon/slide-7.jpg
+    alt: "Panel shortcut: senter, screenshot, kunci layar, mode suara, dan app favorit"
+    altEn: "Shortcut panel: flashlight, screenshot, lock screen, sound mode and favourite apps"
+  - image: /posts/panon/slide-8.jpg
+    alt: "Layar pengaturan Panon"
+    altEn: "Panon's settings screen"
+caption: "Panon (bahasa Sunda: mata) adalah pil kecil yang hidup di sekitar kamera punch-hole HP Android. Musik dengan lirik sinkron, panggilan masuk, pesan yang bisa langsung dibalas, timer, dan shortcut, semuanya cukup dilihat sekilas.\nDibangun dengan Kotlin dan Jetpack Compose: tanpa root, tanpa iklan, tanpa telemetri. Isi notifikasi hanya ditampilkan di layar, tidak disimpan atau dikirim.\nProyek terbaru saya, masih early access (v0.1.0)."
+captionEn: "Panon (Sundanese for “eye”) is a small pill that lives around the punch-hole camera of an Android phone. Music with synced lyrics, incoming calls, messages you can reply to on the spot, timers and shortcuts, all readable at a glance.\nBuilt with Kotlin and Jetpack Compose: no root, no ads, no telemetry. Notification content is only shown on screen, never stored or sent.\nMy newest project, still in early access (v0.1.0)."
+tags:
+  - "android"
+  - "kotlin"
+  - "uidesign"
+  - "music"
+stack:
+  - "Kotlin"
+  - "Jetpack Compose"
+  - "Android Accessibility API"
+  - "MediaSession"
+links:
+  live: null
+  repo: https://github.com/abdeealfarizi/panon
+github: abdeealfarizi/panon
+caseStudy:
+  role: "Desain UI dan pengembangan Android, dikerjakan sendiri"
+  roleEn: "UI design and Android development, solo"
+  period: "Des 2026 – sekarang"
+  periodEn: "Dec 2026 – present"
+  goal: "Menghadirkan informasi penting di sekitar kamera punch-hole HP Android, tanpa root dan tanpa mengambil data pengguna."
+  goalEn: "Bring glanceable information to the area around an Android phone's punch-hole camera, without root and without collecting user data."
+  process: "Dibangun dengan Kotlin dan Jetpack Compose. Panon digambar di atas status bar lewat layanan aksesibilitas, dan posisinya dibaca dari cutout layar. Screenshot dibuat dari layar demo khusus berisi data dummy, jadi tidak ada data pribadi yang ikut terpotret."
+  processEn: "Built with Kotlin and Jetpack Compose. Panon is drawn above the status bar through an accessibility service, and its position comes from the screen cutout. Screenshots come from a dedicated demo screen with dummy data, so no personal data is ever captured."
+  outcome: "Versi 0.1.0 dirilis dan diuji di Infinix Smart 9 HD (Android 14 Go)."
+  outcomeEn: "Version 0.1.0 released and tested on an Infinix Smart 9 HD (Android 14 Go)."

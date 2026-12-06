@@ -110,10 +110,64 @@ export default config({
           label: "Statistik GitHub (owner/repo)",
           description: "Contoh: abdeealfarizi/abra. Star dan jumlah unduhan diambil live dari GitHub. Kosongkan kalau tidak perlu.",
         }),
+        caseStudy: fields.object(
+          {
+            role: fields.text({ label: "Peran (Indonesia)" }),
+            roleEn: fields.text({ label: "Role (English)" }),
+            period: fields.text({ label: "Waktu (Indonesia)", description: "Contoh: Nov 2026 – sekarang" }),
+            periodEn: fields.text({ label: "Timeline (English)" }),
+            goal: fields.text({ label: "Tujuan / masalah (Indonesia)", multiline: true }),
+            goalEn: fields.text({ label: "Goal / problem (English)", multiline: true }),
+            process: fields.text({ label: "Proses (Indonesia)", multiline: true }),
+            processEn: fields.text({ label: "Process (English)", multiline: true }),
+            outcome: fields.text({ label: "Hasil (Indonesia)", multiline: true }),
+            outcomeEn: fields.text({ label: "Outcome (English)", multiline: true }),
+          },
+          { label: "Studi kasus (opsional)", description: "Tampil di halaman post. Kosongkan semua kalau tidak perlu." },
+        ),
       },
     }),
   },
   singletons: {
+    resume: singleton({
+      label: "Pengalaman & Layanan",
+      path: "content/resume",
+      format: "yaml",
+      schema: {
+        entries: fields.array(
+          fields.object({
+            kind: fields.select({
+              label: "Jenis",
+              options: [
+                { label: "Pengalaman", value: "experience" },
+                { label: "Pendidikan", value: "education" },
+                { label: "Proyek", value: "project" },
+                { label: "Sertifikasi", value: "certification" },
+              ],
+              defaultValue: "experience",
+            }),
+            title: fields.text({ label: "Posisi / gelar (Indonesia)", validation: { isRequired: true } }),
+            titleEn: fields.text({ label: "Role / degree (English)" }),
+            org: fields.text({ label: "Tempat / organisasi" }),
+            period: fields.text({ label: "Periode (Indonesia)" }),
+            periodEn: fields.text({ label: "Period (English)" }),
+            points: fields.text({ label: "Poin (Indonesia), satu per baris", multiline: true }),
+            pointsEn: fields.text({ label: "Points (English), one per line", multiline: true }),
+          }),
+          { label: "Riwayat", itemLabel: (props) => `${props.fields.title.value} · ${props.fields.org.value}` },
+        ),
+        services: fields.array(
+          fields.object({
+            title: fields.text({ label: "Layanan (Indonesia)", validation: { isRequired: true } }),
+            titleEn: fields.text({ label: "Service (English)" }),
+            text: fields.text({ label: "Penjelasan (Indonesia)", multiline: true }),
+            textEn: fields.text({ label: "Description (English)", multiline: true }),
+          }),
+          { label: "Layanan", itemLabel: (props) => props.fields.title.value },
+        ),
+      },
+    }),
+
     profile: singleton({
       label: "Profil",
       path: "content/profile",

@@ -106,6 +106,26 @@ export function Feed({ posts }: { posts: Post[] }) {
     return () => clearTimeout(timer);
   }, [toast]);
 
+  // Keyboard: ↓ / PageDown / J next post, ↑ / PageUp / K previous (← → stay with the slide carousel).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (sheetPost || e.altKey || e.ctrlKey || e.metaKey) return;
+      const target = e.target as HTMLElement;
+      if (target.closest("input, textarea, select, [contenteditable='true']")) return;
+      const step = ["ArrowDown", "PageDown", "j"].includes(e.key) ? 1 : ["ArrowUp", "PageUp", "k"].includes(e.key) ? -1 : 0;
+      const el = container.current;
+      if (!step || !el) return;
+      const next = Math.max(0, Math.min(visible.length - 1, active + step));
+      const article = el.querySelector<HTMLElement>(`article[data-index="${next}"]`);
+      if (!article) return;
+      e.preventDefault();
+      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollTo({ top: article.offsetTop, behavior: smooth ? "smooth" : "instant" });
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [active, visible, sheetPost]);
+
   const onLike = useCallback((slug: string, force?: boolean) => {
     setLikes((prev) => {
       const next = new Set(prev);

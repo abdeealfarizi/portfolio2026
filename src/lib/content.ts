@@ -3,7 +3,7 @@ import { cacheLife } from "next/cache";
 import { createReader } from "@keystatic/core/reader";
 import keystaticConfig from "../../keystatic.config";
 import type { Locale } from "@/i18n/config";
-import type { Post, Profile } from "./types";
+import type { CaseStudy, Post, Profile, Resume } from "./types";
 
 const reader = createReader(process.cwd(), keystaticConfig);
 // Content only changes with a new deploy (Keystatic commits to the repo), so production caches it for
@@ -16,6 +16,26 @@ function contentLifetime() {
 
 /** English text when the visitor reads English and a translation exists; Indonesian otherwise. */
 const pick = (lang: Locale, id: string, en: string) => (lang === "en" && en.trim() ? en : id);
+
+/** Multiline text → trimmed, non-empty lines. */
+const lines = (text: string) =>
+  text
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+type CaseStudyFields = Record<"role" | "roleEn" | "period" | "periodEn" | "goal" | "goalEn" | "process" | "processEn" | "outcome" | "outcomeEn", string>;
+
+function toCaseStudy(lang: Locale, c: CaseStudyFields): CaseStudy | null {
+  const study = {
+    role: pick(lang, c.role, c.roleEn),
+    period: pick(lang, c.period, c.periodEn),
+    goal: pick(lang, c.goal, c.goalEn),
+    process: pick(lang, c.process, c.processEn),
+    outcome: pick(lang, c.outcome, c.outcomeEn),
+  };
+  return Object.values(study).some((v) => v.trim()) ? study : null;
+}
 
 // `lang` is an argument, so it is part of the cache key: one cached result per language.
 export async function getPosts(lang: Locale): Promise<Post[]> {
@@ -40,6 +60,7 @@ export async function getPosts(lang: Locale): Promise<Post[]> {
     stack: [...entry.stack],
     links: { live: entry.links.live, repo: entry.links.repo },
     github: entry.github.trim() || null,
+    caseStudy: toCaseStudy(lang, entry.caseStudy),
   }));
 
   // Pinned first, then top-viewed, then newest; the slug keeps same-day posts in a stable order.
@@ -72,5 +93,21 @@ export async function getProfile(lang: Locale): Promise<Profile> {
     available: p?.available ?? false,
     skills: p ? (lang === "en" && skillsEn.length ? [...skillsEn] : [...p.skills]) : [],
     socials: p ? p.socials.map((s) => ({ platform: s.platform, url: s.url })) : [],
+  };
+}
+
+export async function getResume(lang: Locale): Promise<Resume> {
+  "use cache";
+  contentLifetime();
+  const r = await reader.singletons.resume.read();
+  return {
+    entries: (r?.entries ?? []).map((e) => ({
+      kind: e.kind,
+      title: pick(lang, e.title, e.titleEn),
+      org: e.org,
+      period: pick(lang, e.period, e.periodEn),
+      points: lines(pick(lang, e.points, e.pointsEn)),
+    })),
+    services: (r?.services ?? []).map((s) => ({ title: pick(lang, s.title, s.titleEn), text: pick(lang, s.text, s.textEn) })),
   };
 }

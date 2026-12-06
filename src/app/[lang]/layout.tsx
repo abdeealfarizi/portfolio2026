@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Lexend_Mega, Space_Grotesk } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { MotionProvider } from "@/components/MotionProvider";
 import { fmt, locales, ogLocale } from "@/i18n/config";
 import { LocaleProvider } from "@/i18n/provider";
 import { getI18n } from "@/i18n/server";
 import { getProfile } from "@/lib/content";
+import { siteUrl } from "@/lib/site";
 import "../globals.css";
 
 const lexendMega = Lexend_Mega({
@@ -20,13 +22,6 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["500", "700"],
   display: "swap",
 });
-
-// Used for absolute share-preview URLs. On Vercel the production domain is provided automatically.
-function siteUrl() {
-  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  return "http://localhost:3000";
-}
 
 // One prerendered copy of the whole site per language.
 export function generateStaticParams() {
@@ -71,6 +66,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <LocaleProvider lang={lang} dict={t}>
           <MotionProvider>{children}</MotionProvider>
         </LocaleProvider>
+        {/* Cookieless page-view counts; switch it on under Vercel → Analytics. */}
+        <Analytics />
       </body>
     </html>
   );
