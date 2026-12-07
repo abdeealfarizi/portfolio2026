@@ -44,7 +44,6 @@ export const en: Dictionary = {
     openForWork: "Open for work",
     scrollFeed: "Scroll the feed",
     contact: "Contact",
-    downloadCv: "Download CV",
     profilePhoto: "Profile photo of {name}",
     statPosts: "Posts",
     statViews: "Views",
@@ -90,10 +89,6 @@ export const en: Dictionary = {
     resumeKinds: { experience: "Experience", project: "Projects", education: "Education", certification: "Certifications" },
     contactTitle: "Need bold design?",
     contactText: "Brand identity, logos, or social carousels: send an email or a DM, a quick chat is always welcome.",
-  },
-  cv: {
-    download: "Download CV",
-    alsoIn: "Also available in {language}",
   },
   footer: {
     ctaLead: "Let's make design that's",

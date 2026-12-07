@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { DownloadSimple, MapPin, PaperPlaneTilt, Play, TiktokLogo } from "@phosphor-icons/react/ssr";
+import { MapPin, PaperPlaneTilt, Play, TiktokLogo } from "@phosphor-icons/react/ssr";
 import type { Post, Profile } from "@/lib/types";
 import { accentBg, categories, categoryMeta } from "@/lib/theme";
-import { cvFile, fmt, formatViews, localeHref } from "@/i18n/config";
+import { fmt, formatViews, localeHref } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import { BrutalButton } from "@/components/ui/BrutalButton";
 import { RotatingBadge } from "@/components/ui/RotatingBadge";
@@ -89,11 +89,6 @@ export async function ProfileHeader({ profile, posts }: { profile: Profile; post
             <BrutalButton href={localeHref(lang, "/feed")} color="pink" size="lg">
               <Play weight="fill" className="size-5" aria-hidden />
               {t.home.scrollFeed}
-            </BrutalButton>
-            {/* The CV matches the page language, so a visitor reading English gets the English CV. */}
-            <BrutalButton href={cvFile[lang]} download color="yellow" size="lg">
-              <DownloadSimple weight="bold" className="size-5" aria-hidden />
-              {t.home.downloadCv}
             </BrutalButton>
             <BrutalButton href={localeHref(lang, "/about#contact")} color="paper" size="lg">
               <PaperPlaneTilt weight="bold" className="size-5" aria-hidden />

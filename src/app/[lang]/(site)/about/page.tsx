@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, DownloadSimple, EnvelopeSimple } from "@phosphor-icons/react/ssr";
+import { ArrowDown, ArrowUpRight, EnvelopeSimple } from "@phosphor-icons/react/ssr";
 import { getProfile, getResume } from "@/lib/content";
 import type { Accent, ResumeKind } from "@/lib/types";
-import { cvFile, fmt, languageNames, locales } from "@/i18n/config";
+import { fmt } from "@/i18n/config";
 import { alternatesFor } from "@/i18n/seo";
 import { getI18n } from "@/i18n/server";
 import { Sticker } from "@/components/ui/Sticker";
@@ -23,7 +23,6 @@ const resumeOrder: ResumeKind[] = ["experience", "project", "education", "certif
 export default async function AboutPage() {
   const { lang, t } = await getI18n();
   const [profile, resume] = await Promise.all([getProfile(lang), getResume(lang)]);
-  const otherLang = locales.find((l) => l !== lang) ?? lang;
   const groups = resumeOrder
     .map((kind) => ({ kind, entries: resume.entries.filter((e) => e.kind === kind) }))
     .filter((g) => g.entries.length > 0);
@@ -161,10 +160,6 @@ export default async function AboutPage() {
               <span className="truncate">{profile.email}</span>
             </BrutalButton>
           )}
-          <BrutalButton href={cvFile[lang]} download color="lime" size="lg">
-            <DownloadSimple weight="bold" className="size-5" aria-hidden />
-            {t.cv.download}
-          </BrutalButton>
           {profile.socials.map((s) => {
             const IconCmp = socialIcons[s.platform] ?? ArrowUpRight;
             return (
@@ -175,10 +170,6 @@ export default async function AboutPage() {
             );
           })}
         </div>
-        {/* The CV also exists in the other language, for visitors who need it. */}
-        <a href={cvFile[otherLang]} download className="w-fit font-bold underline decoration-2 underline-offset-4">
-          {fmt(t.cv.alsoIn, { language: languageNames[otherLang] })}
-        </a>
       </section>
     </div>
   );

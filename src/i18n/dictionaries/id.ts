@@ -43,7 +43,6 @@ export const id = {
     openForWork: "Terbuka untuk project",
     scrollFeed: "Lihat feed",
     contact: "Kontak",
-    downloadCv: "Unduh CV",
     profilePhoto: "Foto profil {name}",
     statPosts: "Post",
     statViews: "Views",
@@ -89,10 +88,6 @@ export const id = {
     resumeKinds: { experience: "Pengalaman", project: "Proyek", education: "Pendidikan", certification: "Sertifikasi" },
     contactTitle: "Butuh desain yang berani?",
     contactText: "Brand identity, logo, atau carousel sosial media: kirim email atau DM aja, ngobrol dulu juga boleh.",
-  },
-  cv: {
-    download: "Unduh CV",
-    alsoIn: "Tersedia juga dalam {language}",
   },
   footer: {
     ctaLead: "Ayo bikin desain yang",

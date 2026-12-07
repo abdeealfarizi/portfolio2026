@@ -1,12 +1,11 @@
-import { ArrowUpRight, DownloadSimple } from "@phosphor-icons/react/ssr";
+import { ArrowUpRight } from "@phosphor-icons/react/ssr";
 import type { Social } from "@/lib/types";
-import { cvFile } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import { BrutalButton } from "./BrutalButton";
 import { socialIcons, socialNames } from "./socialIcons";
 
 export async function SiteFooter({ name, email, socials }: { name: string; email: string; socials: Social[] }) {
-  const { lang, t } = await getI18n();
+  const { t } = await getI18n();
 
   return (
     <footer className="border-t-[3px] border-ink bg-ink text-paper">
@@ -27,10 +26,6 @@ export async function SiteFooter({ name, email, socials }: { name: string; email
               <ArrowUpRight weight="bold" className="size-5 shrink-0" aria-hidden />
             </BrutalButton>
           )}
-          <BrutalButton href={cvFile[lang]} download color="paper" size="lg" className="shadow-[6px_6px_0_0_var(--color-pink)]">
-            <DownloadSimple weight="bold" className="size-5" aria-hidden />
-            {t.cv.download}
-          </BrutalButton>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <p className="text-sm text-paper/70">© {name}</p>

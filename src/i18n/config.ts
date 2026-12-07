@@ -16,12 +16,6 @@ export const languageNames: Record<Locale, string> = { id: "Bahasa Indonesia", e
 export const intlLocale: Record<Locale, string> = { id: "id-ID", en: "en-GB" };
 export const ogLocale: Record<Locale, string> = { id: "id_ID", en: "en_US" };
 
-/** One CV per language; the matching one is offered on each language's pages. */
-export const cvFile: Record<Locale, string> = {
-  id: "/cv/Abdee_Raja_Alfarizi_CV_Graphic_Designer_ID.pdf",
-  en: "/cv/Abdee_Raja_Alfarizi_CV_Graphic_Designer_EN.pdf",
-};
-
 export function localeHref(lang: Locale, path = "/") {
   return path === "/" ? `/${lang}` : `/${lang}${path}`;
 }

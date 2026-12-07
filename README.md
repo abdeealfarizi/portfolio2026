@@ -29,12 +29,6 @@ Logikanya ada di [src/proxy.ts](src/proxy.ts). Karena tiap bahasa punya URL send
 - **Isi konten** (judul, caption, alt text, bio, skill) punya kolom Indonesia dan English di `/keystatic`. Kolom English boleh kosong: pengunjung berbahasa Inggris akan melihat versi Indonesia
 - Gambar carousel TikTok tetap berbahasa Indonesia karena itu hasil desain aslinya
 
-## CV
-
-File CV ada di `public/cv/`. Tombol **Download CV** memberikan CV yang sesuai bahasa halaman: `/id` mengunduh versi Indonesia, `/en` versi Inggris. Di halaman About ada juga link ke versi bahasa lainnya.
-
-Untuk mengganti CV, timpa file dengan nama yang sama di `public/cv/`. Kalau namanya berubah, sesuaikan `cvFile` di [src/i18n/config.ts](src/i18n/config.ts).
-
 ## Menambah post dari folder `bahan/` (cara cepat)
 
 Taruh file mentah di `bahan/`, lalu jalankan:
@@ -100,7 +94,6 @@ Domain utama ada di [src/lib/site.ts](src/lib/site.ts) (`https://www.abdee-alfar
 keystatic.config.ts      skema konten (posts + profil, kolom Indonesia & English)
 content/                 data YAML
 public/posts/<slug>/     gambar slide
-public/cv/               file CV (ID dan EN)
 src/proxy.ts             memilih bahasa dan mengarahkan ke /id atau /en
 src/i18n/                config bahasa, kamus teks (dictionaries/), provider untuk client component
 src/lib/content.ts       pembaca konten (server, di-cache dengan "use cache", satu cache per bahasa)
